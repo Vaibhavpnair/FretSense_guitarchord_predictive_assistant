@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #051014;
+  --color-surface: #0A2239;
+  --color-primary: #DA2C38;
+  --color-secondary: #F28C28;
+  --color-accent: #F2D45C;
+  --color-highlight: #F28C28;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  @apply bg-ink text-white overflow-x-hidden selection:bg-secondary/30 selection:text-secondary;
+  font-family: 'Poppins', sans-serif;
+  cursor: url('/cursors/cursor.svg') 2 2, auto !important; /* Project-wide custom cursor */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Clash Display', sans-serif;
+}
+
+/* Glassmorphism & Cards */
+.glass-panel {
+  @apply backdrop-blur-xl bg-surface/40 border border-white/5 shadow-glass rounded-[2rem] transition-all duration-300;
+}
+
+.glass-panel:hover {
+  @apply border-white/10 bg-surface/60 shadow-lg translate-y-[-2px];
+}
+
+.glass-pill {
+  @apply backdrop-blur-md bg-white/[0.03] border border-white/10 shadow-lg rounded-full px-6 py-2 transition-all duration-300;
+}
+
+.glass-pill:hover {
+  @apply bg-white/[0.07] border-white/20;
+}
+
+/* Typography Gradients */
+.text-gradient-sky {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-cyan-300;
+}
+
+.text-gradient-amber {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-highlight;
+}
+
+.text-gradient-violet {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-purple-400;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply relative overflow-hidden rounded-full font-bold px-8 py-3 transition-all duration-300 shadow-glow;
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  @apply shadow-neon-amber scale-[1.02];
+  background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn-primary:hover::after {
+  left: 100%;
+}
+
+/* Timeline specific */
+.timeline-mask-vertical {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.parallax-container {
+  perspective: 1px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.parallax-bg {
+  transform: translateZ(-1px) scale(2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full transition-colors;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}
+
+/* Cursor Interaction */
+body, button, a, [role="button"], input, textarea, select {
+  cursor: url('/cursors/cursor.svg?v=2') 2 2, auto !important;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Glow Blobs */
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  z-index: -1;
+  animation: pulse-glow 8s infinite alternate;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Micro-Interactions */
+.interaction-lift {
+  @apply transition-transform duration-300;
+  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.interaction-lift:hover {
+  @apply -translate-y-1 shadow-glow;
+}
+.interaction-press {
+  @apply active:scale-95 transition-transform duration-200 ease-in-out;
+}
+
+.btn-glow {
+  box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+  transition: box-shadow 0.3s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.8);
+}
+
+
+
+/* Scroll Styles */
+.scroll-section {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.scroll-content {
+  overflow-y: auto;
+  height: 100%;
+  padding: 2rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Hide scrollbar for cleaner look */
+}
+.scroll-content::-webkit-scrollbar {
+  display: none;
+}

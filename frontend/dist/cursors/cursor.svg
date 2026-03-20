@@ -1,0 +1,9 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+    <feDropShadow dx="1" dy="1" stdDeviation="1" flood-opacity="0.3"/>
+  </filter>
+  <g filter="url(#shadow)">
+    <path d="M4 2L4 25L19 19L4 2Z" fill="black" opacity="0.2"/>
+    <path d="M2 2L2 23.5L18 17.5L2 2Z" fill="white" stroke="black" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+</svg>
